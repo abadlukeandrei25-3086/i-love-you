@@ -1,0 +1,1140 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Love ❤️</title>
+
+<style>
+
+/* ================================
+   BASIC
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    overflow: hidden;
+    background: #000;
+    font-family: Arial, sans-serif;
+}
+
+
+/* ================================
+   CANVAS
+================================ */
+
+canvas {
+    position: fixed;
+    inset: 0;
+}
+
+
+/* ================================
+   OPENING SCREEN
+================================ */
+
+#opening {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #3b0018 0%,
+            #120008 45%,
+            #000 100%
+        );
+
+    z-index: 100;
+
+    transition:
+        opacity 1.2s ease,
+        visibility 1.2s ease;
+}
+
+
+#opening.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+
+.opening-heart {
+    font-size: 75px;
+
+    animation:
+        heartBeat 1.2s infinite;
+
+    filter:
+        drop-shadow(0 0 15px #ff1744)
+        drop-shadow(0 0 40px #ff1744);
+}
+
+
+@keyframes heartBeat {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.18);
+    }
+}
+
+
+.opening-title {
+    margin-top: 20px;
+
+    color: white;
+
+    font-size: 28px;
+
+    text-align: center;
+
+    letter-spacing: 2px;
+
+    text-shadow:
+        0 0 10px #ff1744,
+        0 0 25px #ff1744;
+}
+
+
+.opening-subtitle {
+
+    margin-top: 12px;
+
+    color: rgba(255,255,255,0.7);
+
+    font-size: 15px;
+
+    text-align: center;
+}
+
+
+/* ================================
+   BUTTON
+================================ */
+
+#startButton {
+
+    margin-top: 35px;
+
+    padding: 15px 35px;
+
+    border: 1px solid #ff4770;
+
+    border-radius: 50px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff1744,
+            #ff4081
+        );
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 15px #ff1744,
+        0 0 35px rgba(255,23,68,0.5);
+
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+
+
+#startButton:hover {
+
+    transform: scale(1.08);
+
+    box-shadow:
+        0 0 20px #ff1744,
+        0 0 50px #ff1744;
+}
+
+
+/* ================================
+   MESSAGE
+================================ */
+
+#message {
+
+    position: fixed;
+
+    bottom: 25px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    width: 90%;
+
+    max-width: 800px;
+
+    text-align: center;
+
+    color: white;
+
+    z-index: 20;
+
+    opacity: 0;
+
+    transition:
+        opacity 2s ease;
+}
+
+
+#message.show {
+    opacity: 1;
+}
+
+
+.message-title {
+
+    font-size: 25px;
+
+    letter-spacing: 3px;
+
+    text-shadow:
+        0 0 10px #ff1744,
+        0 0 25px #ff1744;
+}
+
+
+.message-text {
+
+    margin-top: 8px;
+
+    font-size: 15px;
+
+    line-height: 1.6;
+
+    color:
+        rgba(255,255,255,0.85);
+}
+
+
+/* ================================
+   SMALL TOP TEXT
+================================ */
+
+#topText {
+
+    position: fixed;
+
+    top: 20px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    color:
+        rgba(255,255,255,0.65);
+
+    font-size: 12px;
+
+    letter-spacing: 3px;
+
+    z-index: 20;
+
+    opacity: 0;
+
+    transition:
+        opacity 2s;
+}
+
+
+#topText.show {
+    opacity: 1;
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =================================
+     OPENING SCREEN
+================================= -->
+
+<div id="opening">
+
+    <div class="opening-heart">
+        ❤️
+    </div>
+
+   
+    <div class="opening-subtitle">
+        There's something I want you to see...
+    </div>
+
+    <button id="startButton">
+        OPEN MY HEART ❤️
+    </button>
+
+</div>
+
+
+<!-- =================================
+     CANVAS
+================================= -->
+
+<canvas id="canvas"></canvas>
+
+
+<!-- =================================
+     TOP TEXT
+================================= -->
+
+<div id="topText">
+  
+</div>
+
+
+<!-- =================================
+     PERSONAL MESSAGE
+================================= -->
+
+<div id="message">
+
+    <div class="message-title">
+        I LOVE YOU ❤️
+    </div>
+
+    <div class="message-text">
+        No matter how many times I say it,
+        it will never be enough to explain
+        how much you mean to me.
+        <br>
+        You are one of the most beautiful
+        parts of my life. ❤️
+    </div>
+
+</div>
+
+
+<!-- =================================
+     OPTIONAL MUSIC
+================================= -->
+
+<audio id="music" loop>
+    <!--
+    Put your music file here if you have one.
+
+    Example:
+
+    <source src="music.mp3" type="audio/mpeg">
+
+    IMPORTANT:
+    If you upload music.mp3 to GitHub,
+    put it in the same folder as index.html.
+    -->
+</audio>
+
+
+<script>
+
+/* ==========================================
+   CANVAS SETUP
+========================================== */
+
+const canvas =
+    document.getElementById("canvas");
+
+const ctx =
+    canvas.getContext("2d");
+
+let W, H;
+
+
+function resize() {
+
+    W =
+        canvas.width =
+        window.innerWidth;
+
+    H =
+        canvas.height =
+        window.innerHeight;
+}
+
+
+window.addEventListener(
+    "resize",
+    resize
+);
+
+resize();
+
+
+/* ==========================================
+   HEART WORDS
+========================================== */
+
+const words = [];
+
+
+// Mathematical heart
+function heart(t) {
+
+    return {
+
+        x:
+            16 *
+            Math.pow(
+                Math.sin(t),
+                3
+            ),
+
+        y:
+            13 *
+            Math.cos(t)
+
+            -
+
+            5 *
+            Math.cos(2 * t)
+
+            -
+
+            2 *
+            Math.cos(3 * t)
+
+            -
+
+            Math.cos(4 * t)
+    };
+}
+
+
+/*
+    We use fewer words so that
+    every "I LOVE YOU" stays readable.
+*/
+
+const TOTAL_WORDS = 150;
+
+
+for (
+    let i = 0;
+    i < TOTAL_WORDS;
+    i++
+) {
+
+    const t =
+        (i / TOTAL_WORDS) *
+        Math.PI *
+        2;
+
+
+    const h =
+        heart(t);
+
+
+    words.push({
+
+        x:
+            h.x *
+            13,
+
+        y:
+            h.y *
+            13,
+
+        z:
+            (Math.random() - 0.5) *
+            120,
+
+        size:
+            11 +
+            Math.random() *
+            3,
+
+        angle:
+            (Math.random() - 0.5) *
+            0.08
+    });
+}
+
+
+/* ==========================================
+   FLOWERS
+========================================== */
+
+const flowers = [];
+
+
+const flowerTypes = [
+
+    "🌸",
+
+    "🌺",
+
+    "🌷",
+
+    "🌹",
+
+    "🌼",
+
+    "💮"
+
+];
+
+
+function createFlower() {
+
+    flowers.push({
+
+        x:
+            Math.random() *
+            W,
+
+        y:
+            -50,
+
+        size:
+            15 +
+            Math.random() *
+            18,
+
+        speed:
+            1 +
+            Math.random() *
+            2.5,
+
+        sway:
+            Math.random() *
+            Math.PI *
+            2,
+
+        swaySpeed:
+            0.01 +
+            Math.random() *
+            0.025,
+
+        rotation:
+            Math.random() *
+            Math.PI *
+            2,
+
+        rotationSpeed:
+            (Math.random() - 0.5) *
+            0.05,
+
+        type:
+            flowerTypes[
+                Math.floor(
+                    Math.random() *
+                    flowerTypes.length
+                )
+            ]
+    });
+}
+
+
+// Initial flowers
+
+for (
+    let i = 0;
+    i < 40;
+    i++
+) {
+
+    createFlower();
+
+    flowers[i].y =
+        Math.random() *
+        H;
+}
+
+
+/* ==========================================
+   FLOATING HEART PARTICLES
+========================================== */
+
+const particles = [];
+
+
+for (
+    let i = 0;
+    i < 120;
+    i++
+) {
+
+    particles.push({
+
+        x:
+            Math.random() *
+            W,
+
+        y:
+            Math.random() *
+            H,
+
+        size:
+            Math.random() *
+            2 +
+            0.5,
+
+        alpha:
+            Math.random()
+    });
+}
+
+
+/* ==========================================
+   ROTATION
+========================================== */
+
+let rotationY = 0;
+
+let rotationX = 0;
+
+let time = 0;
+
+let started = false;
+
+
+/* ==========================================
+   ANIMATION
+========================================== */
+
+function animate() {
+
+    requestAnimationFrame(
+        animate
+    );
+
+
+    if (!started)
+        return;
+
+
+    time += 0.016;
+
+
+    // Fade background
+
+    ctx.fillStyle =
+        "rgba(0,0,0,0.25)";
+
+    ctx.fillRect(
+        0,
+        0,
+        W,
+        H
+    );
+
+
+    /* ======================================
+       ROTATING HEART
+    ====================================== */
+
+
+    // FAST ROTATION
+
+    rotationY += 0.035;
+
+
+    // Slight vertical movement
+
+    rotationX =
+        Math.sin(
+            time * 0.7
+        ) *
+        0.13;
+
+
+    // Heartbeat
+
+    const pulse =
+        1 +
+        Math.sin(
+            time * 3
+        ) *
+        0.035;
+
+
+    const centerX =
+        W / 2;
+
+    const centerY =
+        H / 2;
+
+
+    /* ======================================
+       DEPTH SORT
+    ====================================== */
+
+    const sortedWords =
+        [...words].sort(
+            (a,b) =>
+                a.z - b.z
+        );
+
+
+    /* ======================================
+       DRAW HEART
+    ====================================== */
+
+    sortedWords.forEach(
+        word => {
+
+
+        // Y rotation
+
+        let x =
+            word.x *
+            Math.cos(
+                rotationY
+            )
+
+            -
+
+            word.z *
+            Math.sin(
+                rotationY
+            );
+
+
+        let z =
+            word.x *
+            Math.sin(
+                rotationY
+            )
+
+            +
+
+            word.z *
+            Math.cos(
+                rotationY
+            );
+
+
+        // X rotation
+
+        let y =
+            word.y *
+            Math.cos(
+                rotationX
+            )
+
+            -
+
+            z *
+            Math.sin(
+                rotationX
+            );
+
+
+        z =
+            word.y *
+            Math.sin(
+                rotationX
+            )
+
+            +
+
+            z *
+            Math.cos(
+                rotationX
+            );
+
+
+        // Perspective
+
+        const perspective =
+            700 /
+            (700 + z);
+
+
+        const screenX =
+            centerX +
+
+            x *
+            perspective *
+            pulse;
+
+
+        const screenY =
+            centerY -
+
+            y *
+            perspective *
+            pulse;
+
+
+        const fontSize =
+            word.size *
+            perspective;
+
+
+        if (
+            fontSize <
+            5
+        )
+            return;
+
+
+        /* ==================================
+           DRAW I LOVE YOU
+        ================================== */
+
+        ctx.save();
+
+
+        ctx.translate(
+            screenX,
+            screenY
+        );
+
+
+        ctx.rotate(
+            word.angle
+        );
+
+
+        ctx.font =
+            `bold ${fontSize}px Arial`;
+
+
+        ctx.textAlign =
+            "center";
+
+
+        ctx.textBaseline =
+            "middle";
+
+
+        // Neon glow
+
+        ctx.shadowBlur =
+            12;
+
+        ctx.shadowColor =
+            "#ff1744";
+
+
+        const alpha =
+            Math.min(
+                1,
+                perspective * 1.3
+            );
+
+
+        ctx.fillStyle =
+            `rgba(
+                255,
+                70,
+                115,
+                ${alpha}
+            )`;
+
+
+        ctx.fillText(
+            "I LOVE YOU",
+            0,
+            0
+        );
+
+
+        ctx.restore();
+
+    });
+
+
+    /* ======================================
+       FLOATING PARTICLES
+    ====================================== */
+
+    particles.forEach(
+        particle => {
+
+        particle.y -=
+            0.2;
+
+
+        if (
+            particle.y <
+            0
+        ) {
+
+            particle.y =
+                H;
+
+        }
+
+
+        ctx.beginPath();
+
+
+        ctx.fillStyle =
+            `rgba(
+                255,
+                120,
+                160,
+                ${particle.alpha}
+            )`;
+
+
+        ctx.shadowBlur =
+            8;
+
+        ctx.shadowColor =
+            "#ff1744";
+
+
+        ctx.arc(
+
+            particle.x,
+
+            particle.y,
+
+            particle.size,
+
+            0,
+
+            Math.PI * 2
+
+        );
+
+
+        ctx.fill();
+
+    });
+
+
+    /* ======================================
+       FALLING FLOWERS
+    ====================================== */
+
+    flowers.forEach(
+        flower => {
+
+
+        flower.y +=
+            flower.speed;
+
+
+        flower.sway +=
+            flower.swaySpeed;
+
+
+        flower.x +=
+            Math.sin(
+                flower.sway
+            ) *
+            0.7;
+
+
+        flower.rotation +=
+            flower.rotationSpeed;
+
+
+        // Reset
+
+        if (
+            flower.y >
+            H + 60
+        ) {
+
+            flower.y =
+                -60;
+
+            flower.x =
+                Math.random() *
+                W;
+
+        }
+
+
+        ctx.save();
+
+
+        ctx.translate(
+            flower.x,
+            flower.y
+        );
+
+
+        ctx.rotate(
+            flower.rotation
+        );
+
+
+        ctx.font =
+            `${flower.size}px Arial`;
+
+
+        ctx.textAlign =
+            "center";
+
+
+        ctx.textBaseline =
+            "middle";
+
+
+        ctx.shadowBlur =
+            10;
+
+
+        ctx.shadowColor =
+            "#ff69b4";
+
+
+        ctx.fillText(
+            flower.type,
+            0,
+            0
+        );
+
+
+        ctx.restore();
+
+    });
+
+
+    /* ======================================
+       ADD NEW FLOWERS
+    ====================================== */
+
+    if (
+        Math.random() <
+        0.08
+    ) {
+
+        createFlower();
+
+    }
+
+}
+
+
+/* ==========================================
+   START BUTTON
+========================================== */
+
+const opening =
+    document.getElementById(
+        "opening"
+    );
+
+
+const button =
+    document.getElementById(
+        "startButton"
+    );
+
+
+const message =
+    document.getElementById(
+        "message"
+    );
+
+
+const topText =
+    document.getElementById(
+        "topText"
+    );
+
+
+const music =
+    document.getElementById(
+        "music"
+    );
+
+
+button.addEventListener(
+    "click",
+    () => {
+
+
+    started = true;
+
+
+    // Hide opening
+
+    opening.classList.add(
+        "hidden"
+    );
+
+
+    // Show text
+
+    setTimeout(
+        () => {
+
+            message.classList.add(
+                "show"
+            );
+
+            topText.classList.add(
+                "show"
+            );
+
+        },
+        1200
+    );
+
+
+    // Start music if added
+
+    if (
+        music.src
+    ) {
+
+        music.play().catch(
+            () => {}
+        );
+
+    }
+
+});
+
+
+/* ==========================================
+   START ANIMATION
+========================================== */
+
+animate();
+
+</script>
+
+</body>
+</html>
+```
+
+
